@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salud Dental Group | Albuquerque's Premier Dentist</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
+    <meta name="description" content="Get a healthy, gorgeous smile at Salud Dental Group from leading Albuquerque dentist Dr. Midthana. Personalized modern dentistry that's affordable in a caring environment.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0F172A',
+                        'navy-light': '#1E293B',
+                        slate: '#334155',
+                        sage: '#0D9488',
+                        'sage-light': '#14B8A6',
+                        cream: '#F8FAFC',
+                        gold: '#D97706',
+                        'gold-light': '#F59E0B'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #334155;
+        }
+        .dark {
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+        }
+        
+        * {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: #0D9488; border-radius: 3px; }
+        
+        /* Loading Animation */
+        .loader-ring {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(13, 148, 136, 0.15);
+            border-top-color: #0D9488;
+            border-radius: 50%;
+            animation: spin 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* Tooth Animation */
+        @keyframes toothFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(5deg); }
+            75% { transform: translateY(-5px) rotate(-5deg); }
+        }
+        @keyframes toothGlow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(13, 148, 136, 0.4)); }
+            50% { filter: drop-shadow(0 0 25px rgba(13, 148, 136, 0.8)); }
+        }
+        @keyframes toothShine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .tooth-animated {
+            animation: toothFloat 3s ease-in-out infinite, toothGlow 2s ease-in-out infinite;
+        }
+        .tooth-shine {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: toothShine 3s ease-in-out infinite;
+        }
+        
+        /* Sparkle animation for special */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .float-animation { animation: float 4s ease-in-out infinite; }
+        .bounce-subtle { animation: bounce-subtle 2s ease-in-out infinite; }
+        .sparkle-1 { animation: sparkle 2s ease-in-out infinite 0s; }
+        .sparkle-2 { animation: sparkle 2s ease-in-out infinite 0.5s; }
+        .sparkle-3 { animation: sparkle 2s ease-in-out infinite 1s; }
+        .pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+        
+        /* Hero gradient animation */
+        .hero-gradient {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 50%, #0F172A 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 10s ease infinite;
+        }
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Card Hover */
+        .card-lift {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Button Effects */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        
+        /* Theme toggle */
+        .theme-toggle {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background: #334155;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .dark .theme-toggle {
+            background: #0D9488;
+        }
+        .dark .theme-toggle::before {
+            left: 27px;
+        }
+        
+        /* Nav blur */
+        .nav-glass {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(15, 23, 42, 0.85);
+        }
+        
+        /* Form Focus */
+        .form-field {
+            transition: all 0.3s ease;
+            background-color: var(--bg-secondary);
+        }
+        .form-field:focus {
+            border-color: #0D9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+        
+        /* Special card animation */
+        .special-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .special-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(13, 148, 136, 0.03) 50%, transparent 70%);
+            animation: shimmer 4s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+        
+        /* Counter animation */
+        .count-up { transition: all 0.3s ease; }
+        
+        /* Image reveal */
+        .img-reveal {
+            position: relative;
+            overflow: hidden;
+        }
+        .img-reveal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0D9488;
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+        .img-reveal.revealed::after {
+            transform: translateX(-100%);
+        }
+        
+        /* Page transitions */
+        .page-ready .hero-badge { animation: fadeInUp 0.5s 0.1s ease-out forwards; opacity: 0; }
+        .page-ready .hero-title { animation: fadeInUp 0.6s 0.2s ease-out forwards; opacity: 0; }
+        .page-ready .hero-text { animation: fadeInUp 0.6s 0.35s ease-out forwards; opacity: 0; }
+        .page-ready .hero-btns { animation: fadeInUp 0.6s 0.45s ease-out forwards; opacity: 0; }
+        .page-ready .hero-trust { animation: fadeInUp 0.6s 0.55s ease-out forwards; opacity: 0; }
+        .page-ready .hero-card { animation: scaleIn 0.8s 0.3s ease-out forwards; opacity: 0; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        [data-delay="100"] { transition-delay: 100ms; }
+        [data-delay="200"] { transition-delay: 200ms; }
+        [data-delay="300"] { transition-delay: 300ms; }
+        [data-delay="400"] { transition-delay: 400ms; }
+        [data-delay="500"] { transition-delay: 500ms; }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+    
+    <!-- Page Loading Overlay -->
+    <div id="pageLoader" class="fixed inset-0 z-[9999] flex items-center justify-center bg-white dark:bg-navy transition-all duration-500">
+        <div class="text-center">
+            <div class="relative w-20 h-20 mx-auto mb-4">
+                <div class="loader-ring"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <i class="fas fa-tooth text-3xl text-sage tooth-animated"></i>
+                </div>
+            </div>
+            <p class="text-slate dark:text-white/80 font-medium tracking-wide">Loading Salud Dental</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 bg-gradient-to-br from-sage to-sage-light rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300">
+                        <i class="fas fa-tooth text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-white tracking-tight">Salud Dental</span>
+                        <span class="block text-[10px] text-white/60 uppercase tracking-widest -mt-0.5">Dental Group</span>
+                    </div>
+                </a>
+                
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="#home" class="px-4 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 rounded-lg transition-all">Home</a>
+                    <a href="#about" class="px-4 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 rounded-lg transition-all">About</a>
+                    <a href="#services" class="px-4 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 rounded-lg transition-all">Services</a>
+                    <a href="#specials" class="px-4 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 rounded-lg transition-all">Specials</a>
+                    <a href="#testimonials" class="px-4 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 rounded-lg transition-all">Reviews</a>
+                    <a href="#contact" class="px-4 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 rounded-lg transition-all">Contact</a>
+                </div>
+                
+                <div class="hidden lg:flex items-center gap-4">
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme"></button>
+                    
+                    <a href="tel:+15056087517" class="flex items-center gap-2 text-white/90 hover:text-gold-light transition-colors">
+                        <i class="fas fa-phone text-sm"></i>
+                        <span class="text-sm font-semibold">(505) 608-7517</span>
+                    </a>
+                    <a href="#book" class="bg-gold hover:bg-gold-light text-navy font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:scale-105 btn-primary">
+                        Book Now
+                    </a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="lg:hidden text-white p-2 hover:bg-white/10 rounded-lg transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed top-0 right-0 w-80 h-full bg-white dark:bg-navy-light z-[100] shadow-2xl translate-x-full transition-transform duration-300 ease-out">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-sage to-sage-light rounded-xl flex items-center justify-center">
+                        <i class="fas fa-tooth text-white"></i>
+                    </div>
+                    <span class="text-lg font-bold text-navy dark:text-white">Salud Dental</span>
+                </div>
+                <button id="closeMobileMenu" class="text-slate dark:text-white/70 hover:text-navy dark:hover:text-white p-2">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <nav class="space-y-1">
+                <a href="#home" class="mobile-link block px-4 py-3 text-slate dark:text-white/70 hover:text-sage hover:bg-sage/5 rounded-xl transition-all">Home</a>
+                <a href="#about" class="mobile-link block px-4 py-3 text-slate dark:text-white/70 hover:text-sage hover:bg-sage/5 rounded-xl transition-all">About</a>
+                <a href="#services" class="mobile-link block px-4 py-3 text-slate dark:text-white/70 hover:text-sage hover:bg-sage/5 rounded-xl transition-all">Services</a>
+                <a href="#specials" class="mobile-link block px-4 py-3 text-slate dark:text-white/70 hover:text-sage hover:bg-sage/5 rounded-xl transition-all">Specials</a>
+                <a href="#testimonials" class="mobile-link block px-4 py-3 text-slate dark:text-white/70 hover:text-sage hover:bg-sage/5 rounded-xl transition-all">Reviews</a>
+                <a href="#contact" class="mobile-link block px-4 py-3 text-slate dark:text-white/70 hover:text-sage hover:bg-sage/5 rounded-xl transition-all">Contact</a>
+            </nav>
+            <div class="mt-8 pt-6 border-t border-gray-100 dark:border-white/10">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm text-slate dark:text-white/70">Dark Mode</span>
+                    <button id="mobileThemeToggle" class="theme-toggle" aria-label="Toggle theme"></button>
+                </div>
+                <a href="tel:+15056087517" class="flex items-center gap-2 text-sage font-semibold mb-4">
+                    <i class="fas fa-phone"></i>
+                    (505) 608-7517
+                </a>
+                <a href="#book" class="block w-full bg-sage hover:bg-sage-light text-white text-center font-semibold py-3 rounded-xl transition-colors">
+                    Book Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/40 z-[90] hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center hero-gradient overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-10 w-96 h-96 bg-sage/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-sage/5 rounded-full blur-3xl"></div>
+            <!-- Floating teeth decorations -->
+            <i class="fas fa-tooth text-white/5 text-9xl absolute top-20 right-20 float-animation" style="animation-delay: -1s;"></i>
+            <i class="fas fa-tooth text-white/5 text-7xl absolute bottom-40 left-20 float-animation" style="animation-delay: -2s;"></i>
+            <i class="fas fa-tooth text-white/5 text-5xl absolute top-1/2 right-1/4 float-animation" style="animation-delay: -3s;"></i>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 py-32 lg:py-0">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="text-white">
+                    <div class="hero-badge inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-8">
+                        <span class="w-2 h-2 bg-gold-light rounded-full animate-pulse"></span>
+                        <span class="text-sm font-medium">New Patient Special - Only $99!</span>
+                    </div>
+                    
+                    <h1 class="hero-title text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 tracking-tight">
+                        Your Perfect Smile
+                        <span class="block text-gold-light mt-2">Awaits You</span>
+                    </h1>
+                    
+                    <p class="hero-text text-lg text-white/80 mb-10 max-w-lg leading-relaxed">
+                        Welcome to Salud Dental Group! We provide personalized modern dentistry in a caring, comfortable environment. 
+                        <span class="text-white font-semibold">Walk-ins Welcome!</span>
+                    </p>
+                    
+                    <div class="hero-btns flex flex-wrap gap-4">
+                        <a href="#book" class="inline-flex items-center bg-gold hover:bg-gold-light text-navy font-bold px-8 py-4 rounded-full transition-all duration-300 hover:shadow-xl hover:scale-105 btn-primary">
+                            <i class="fas fa-calendar-check mr-2"></i>
+                            Book Appointment
+                        </a>
+                        <a href="tel:+15056087517" class="inline-flex items-center bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-full transition-all duration-300">
+                            <i class="fas fa-phone mr-2"></i>
+                            (505) 608-7517
+                        </a>
+                    </div>
+                    
+                    <div class="hero-trust flex flex-wrap items-center gap-8 mt-12">
+                        <div class="flex items-center gap-3">
+                            <div class="flex -space-x-3">
+                                <div class="w-11 h-11 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm font-bold border-2 border-navy">JM</div>
+                                <div class="w-11 h-11 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm font-bold border-2 border-navy">SR</div>
+                                <div class="w-11 h-11 bg-emerald-500 rounded-full flex items-center justify-center text-white text-sm font-bold border-2 border-navy">ML</div>
+                            </div>
+                            <div>
+                                <div class="flex text-gold-light text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-xs text-white/70">500+ Happy Patients</p>
+                            </div>
+                        </div>
+                        <div class="h-8 w-px bg-white/20 hidden sm:block"></div>
+                        <div class="flex items-center gap-2 text-white/80">
+                            <i class="fas fa-shield-halved text-gold-light"></i>
+                            <span class="text-sm font-medium">Insurance Accepted</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Card with Special Animation -->
+                <div class="hero-card relative hidden lg:block">
+                    <div class="relative">
+                        <!-- Sparkles -->
+                        <div class="absolute -top-8 -left-8">
+                            <i class="fas fa-sparkles text-gold-light text-2xl sparkle-1"></i>
+                        </div>
+                        <div class="absolute -top-4 right-4">
+                            <i class="fas fa-sparkles text-gold text-xl sparkle-2"></i>
+                        </div>
+                        <div class="absolute -bottom-4 left-4">
+                            <i class="fas fa-sparkles text-gold-light text-lg sparkle-3"></i>
+                        </div>
+                        
+                        <div class="absolute -inset-4 bg-gradient-to-br from-sage/20 to-gold/20 rounded-3xl blur-xl"></div>
+                        
+                        <div class="relative bg-white dark:bg-navy-light rounded-3xl p-10 shadow-2xl">
+                            <!-- Animated badge -->
+                            <div class="absolute -top-5 -right-5">
+                                <div class="relative">
+                                    <div class="absolute inset-0 bg-gold rounded-full pulse-ring"></div>
+                                    <div class="relative bg-gold text-navy font-bold text-sm px-5 py-2.5 rounded-full shadow-lg bounce-subtle">
+                                        <i class="fas fa-star mr-1"></i>$99 Special!
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="w-28 h-28 mx-auto mb-6 bg-gradient-to-br from-sage/5 to-sage-light/10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-tooth text-5xl text-sage tooth-animated"></i>
+                                </div>
+                                
+                                <h3 class="text-2xl font-bold text-navy dark:text-white mb-2">New Patient Special</h3>
+                                <p class="text-slate dark:text-white/70 mb-6">Complete exam, X-rays & cleaning</p>
+                                
+                                <div class="flex justify-center items-baseline gap-2 mb-6">
+                                    <span class="text-5xl font-bold text-sage">$99</span>
+                                    <span class="text-slate/60 dark:text-white/50">for new patients</span>
+                                </div>
+                                
+                                <a href="#book" class="block w-full bg-gradient-to-r from-sage to-sage-light hover:from-sage-light hover:to-sage text-white font-bold py-4 rounded-xl transition-all duration-300 hover:shadow-lg btn-primary">
+                                    Claim Your Special
+                                </a>
+                                
+                                <p class="text-sm text-slate/50 dark:text-white/40 mt-4">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    Limited time offer
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/40 hover:text-white/70 transition-colors">
+                <i class="fas fa-chevron-down text-xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="relative -mt-14 z-10">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8">
+            <div class="bg-white dark:bg-navy-light rounded-2xl shadow-xl p-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-3xl lg:text-4xl font-bold text-sage mb-1">
+                        <span class="counter" data-target="15">0</span>+
+                    </div>
+                    <p class="text-sm text-slate/70 dark:text-white/60">Years Experience</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl lg:text-4xl font-bold text-sage mb-1">
+                        <span class="counter" data-target="5000">0</span>+
+                    </div>
+                    <p class="text-sm text-slate/70 dark:text-white/60">Happy Patients</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl lg:text-4xl font-bold text-sage mb-1">
+                        <span class="counter" data-target="25">0</span>+
+                    </div>
+                    <p class="text-sm text-slate/70 dark:text-white/60">Dental Services</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl lg:text-4xl font-bold text-sage mb-1">
+                        <i class="fas fa-star text-gold mr-1"></i>
+                        <span class="counter" data-target="4.9">0</span>
+                    </div>
+                    <p class="text-sm text-slate/70 dark:text-white/60">Google Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-28 bg-cream dark:bg-navy">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="relative reveal-left">
+                    <div class="absolute -top-6 -left-6 w-full h-full bg-gradient-to-br from-sage to-sage-light rounded-3xl"></div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=700&fit=crop" alt="Modern dental office with comfortable patient chairs" class="rounded-3xl shadow-xl w-full h-[500px] object-cover">
+                        
+                        <div class="absolute -bottom-6 -right-6 bg-white dark:bg-navy-light rounded-2xl p-5 shadow-xl max-w-[240px]">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-gradient-to-br from-sage to-sage-light rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-user-md text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy dark:text-white">Dr. Midthana</h4>
+                                    <p class="text-sm text-slate/60 dark:text-white/60">Lead Dentist</p>
+                                    <p class="text-xs text-sage font-semibold">15+ Years Experience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal-right">
+                    <div class="inline-flex items-center bg-sage/10 text-sage font-semibold text-sm px-4 py-2 rounded-full mb-6">
+                        <i class="fas fa-heart mr-2"></i>
+                        About Our Practice
+                    </div>
+                    
+                    <h2 class="text-3xl lg:text-4xl font-bold text-navy dark:text-white mb-6 leading-tight">
+                        Your Smile Deserves
+                        <span class="text-sage">Expert Care</span>
+                    </h2>
+                    
+                    <p class="text-slate dark:text-white/70 mb-5 leading-relaxed">
+                        Salud Dental Group is an Albuquerque-based family dentist practice that treats patients of all ages. We are committed to delivering the highest quality dental care using advanced dental equipment.
+                    </p>
+                    
+                    <p class="text-slate dark:text-white/70 mb-8 leading-relaxed">
+                        We create lifelong relationships with our patients and their families and work to ensure they receive treatments in a comfortable and relaxed environment. Our team understands the importance of listening to patients and helping them feel comfortable.
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check text-emerald-600 dark:text-emerald-400 text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-navy dark:text-white">Advanced Technology</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check text-emerald-600 dark:text-emerald-400 text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-navy dark:text-white">Comfortable Environment</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check text-emerald-600 dark:text-emerald-400 text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-navy dark:text-white">Friendly Team</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check text-emerald-600 dark:text-emerald-400 text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-navy dark:text-white">All Ages Welcome</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="inline-flex items-center bg-sage hover:bg-sage-light text-white font-semibold px-7 py-3.5 rounded-xl transition-all duration-300 hover:shadow-lg hover:scale-[1.02] btn-primary">
+                        <i class="fas fa-calendar-alt mr-2"></i>
+                        Schedule Your Visit
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-28 bg-white dark:bg-navy-light">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center bg-gold/10 text-gold font-semibold text-sm px-4 py-2 rounded-full mb-5">
+                    <i class="fas fa-tooth mr-2"></i>
+                    Our Services
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-navy dark:text-white mb-4 leading-tight">
+                    Comprehensive Dental Care
+                    <span class="text-sage block mt-1">For Your Whole Family</span>
+                </h2>
+                <p class="text-slate dark:text-white/70">
+                    From routine checkups to cosmetic enhancements, we offer a full range of dental services to meet all your oral health needs.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group bg-white dark:bg-navy border border-gray-100 dark:border-white/10 rounded-2xl p-7 card-lift reveal" data-delay="100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-teeth text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white mb-2">Routine Dental Care</h3>
+                    <p class="text-slate/70 dark:text-white/60 text-sm mb-4 leading-relaxed">Comprehensive exams, professional cleanings, and preventive care to keep your smile healthy.</p>
+                    <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=400&h=150&fit=crop" alt="Dental examination" class="w-full h-32 object-cover rounded-lg mb-4">
+                    <ul class="text-sm text-slate/50 dark:text-white/40 space-y-1.5">
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Dental Cleanings</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Examinations</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>X-Rays</li>
+                    </ul>
+                </div>
+                
+                <div class="group bg-white dark:bg-navy border border-gray-100 dark:border-white/10 rounded-2xl p-7 card-lift reveal" data-delay="200">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-wand-magic-sparkles text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white mb-2">Cosmetic Dentistry</h3>
+                    <p class="text-slate/70 dark:text-white/60 text-sm mb-4 leading-relaxed">Transform your smile with our range of cosmetic treatments designed to enhance your appearance.</p>
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=400&h=150&fit=crop" alt="Beautiful smile" class="w-full h-32 object-cover rounded-lg mb-4">
+                    <ul class="text-sm text-slate/50 dark:text-white/40 space-y-1.5">
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Teeth Whitening</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Dental Veneers</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Smile Makeover</li>
+                    </ul>
+                </div>
+                
+                <div class="group bg-white dark:bg-navy border border-gray-100 dark:border-white/10 rounded-2xl p-7 card-lift reveal" data-delay="300">
+                    <div class="w-14 h-14 bg-gradient-to-br from-sage to-sage-light rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-tooth text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white mb-2">Dental Implants</h3>
+                    <p class="text-slate/70 dark:text-white/60 text-sm mb-4 leading-relaxed">Restore your smile with permanent tooth replacement solutions that look and feel natural.</p>
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=400&h=150&fit=crop" alt="Dental implant procedure" class="w-full h-32 object-cover rounded-lg mb-4">
+                    <ul class="text-sm text-slate/50 dark:text-white/40 space-y-1.5">
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Single Tooth Implants</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Implant Dentures</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Full Arch Replacement</li>
+                    </ul>
+                </div>
+                
+                <div class="group bg-white dark:bg-navy border border-gray-100 dark:border-white/10 rounded-2xl p-7 card-lift reveal" data-delay="400">
+                    <div class="w-14 h-14 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-teeth-open text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white mb-2">Orthodontics</h3>
+                    <p class="text-slate/70 dark:text-white/60 text-sm mb-4 leading-relaxed">Straighten your teeth discreetly with our clear aligner options for a more confident smile.</p>
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=150&fit=crop" alt="Invisalign clear aligners" class="w-full h-32 object-cover rounded-lg mb-4">
+                    <ul class="text-sm text-slate/50 dark:text-white/40 space-y-1.5">
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Invisalign®</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Clear Aligners</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Teens Orthodontics</li>
+                    </ul>
+                </div>
+                
+                <div class="group bg-white dark:bg-navy border border-gray-100 dark:border-white/10 rounded-2xl p-7 card-lift reveal" data-delay="500">
+                    <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-bolt text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white mb-2">Emergency Dentistry</h3>
+                    <p class="text-slate/70 dark:text-white/60 text-sm mb-4 leading-relaxed">When dental emergencies happen, we're here to provide prompt, effective care when you need it most.</p>
+                    <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=400&h=150&fit=crop" alt="Emergency dental care" class="w-full h-32 object-cover rounded-lg mb-4">
+                    <ul class="text-sm text-slate/50 dark:text-white/40 space-y-1.5">
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Tooth Pain</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Broken Teeth</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Trauma Care</li>
+                    </ul>
+                </div>
+                
+                <div class="group bg-white dark:bg-navy border border-gray-100 dark:border-white/10 rounded-2xl p-7 card-lift reveal" data-delay="600">
+                    <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-crown text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white mb-2">Restorative Dentistry</h3>
+                    <p class="text-slate/70 dark:text-white/60 text-sm mb-4 leading-relaxed">Repair and restore damaged teeth with our comprehensive restorative treatments.</p>
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&h=150&fit=crop" alt="Dental crowns and bridges" class="w-full h-32 object-cover rounded-lg mb-4">
+                    <ul class="text-sm text-slate/50 dark:text-white/40 space-y-1.5">
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Dental Crowns</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Dental Bridges</li>
+                        <li><i class="fas fa-check text-sage mr-2 text-xs"></i>Root Canals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specials Section -->
+    <section id="specials" class="py-28 hero-gradient relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-0 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-80 h-80 bg-gold/10 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center bg-white/15 text-white font-semibold text-sm px-4 py-2 rounded-full mb-5">
+                    <i class="fas fa-gift mr-2"></i>
+                    Special Offers
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-white mb-4">
+                    Save on Your Smile
+                </h2>
+                <p class="text-white/70">
+                    Take advantage of our exclusive new patient offers and start your journey to a healthier, more confident smile today!
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Featured Special Card -->
+                <div class="bg-white dark:bg-navy-light rounded-2xl p-8 card-lift special-card reveal relative" data-delay="100">
+                    <div class="absolute top-0 right-0 bg-gold text-navy font-bold text-xs px-4 py-1.5 rounded-bl-xl rounded-tr-2xl">
+                        MOST POPULAR
+                    </div>
+                    <!-- Sparkle decorations -->
+                    <div class="absolute -top-2 left-8">
+                        <i class="fas fa-sparkles text-gold-light text-lg"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-5 bg-sage/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-tooth text-3xl text-sage tooth-animated"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy dark:text-white mb-2">$99 New Patient Special</h3>
+                        <p class="text-slate/60 dark:text-white/60 text-sm mb-5">Complete new patient exam, comprehensive X-rays, and professional cleaning</p>
+                        <div class="mb-5">
+                            <span class="text-4xl font-bold text-sage">$99</span>
+                            <span class="text-slate/40 dark:text-white/30 line-through ml-2">$300+</span>
+                        </div>
+                        <ul class="text-left text-sm text-slate/70 dark:text-white/60 space-y-2 mb-6">
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Initial Consultation</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Full Mouth X-Rays</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Professional Cleaning</li>
+                        </ul>
+                        <a href="#book" class="block w-full bg-gradient-to-r from-sage to-sage-light text-white font-semibold py-3.5 rounded-xl transition-all duration-300 hover:shadow-lg btn-primary">
+                            Claim Offer
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-navy-light rounded-2xl p-8 card-lift reveal" data-delay="200">
+                    <div class="absolute top-0 right-0 bg-sage text-white font-bold text-xs px-4 py-1.5 rounded-bl-xl rounded-tr-2xl">
+                        AFFORDABLE
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-5 bg-blue-50 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
+                            <span class="text-3xl">💳</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy dark:text-white mb-2">Affordable Care</h3>
+                        <p class="text-slate/60 dark:text-white/60 text-sm mb-5">Quality dental care shouldn't break the bank. We offer flexible payment options.</p>
+                        <div class="mb-5">
+                            <div class="text-2xl font-bold text-sage">Flexible Plans</div>
+                        </div>
+                        <ul class="text-left text-sm text-slate/70 dark:text-white/60 space-y-2 mb-6">
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>All Insurance Accepted</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Medicaid Accepted</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>CareCredit Available</li>
+                        </ul>
+                        <a href="#contact" class="block w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold py-3.5 rounded-xl transition-all duration-300 hover:shadow-lg btn-primary">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-navy-light rounded-2xl p-8 card-lift reveal" data-delay="300">
+                    <div class="absolute top-0 right-0 bg-red-500 text-white font-bold text-xs px-4 py-1.5 rounded-bl-xl rounded-tr-2xl">
+                        EMERGENCY
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-5 bg-red-50 dark:bg-red-900/30 rounded-full flex items-center justify-center">
+                            <span class="text-3xl">⚡</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy dark:text-white mb-2">Same-Day Emergency Care</h3>
+                        <p class="text-slate/60 dark:text-white/60 text-sm mb-5">Dental emergencies don't wait. Neither do we. Get seen the same day.</p>
+                        <div class="mb-5">
+                            <div class="text-2xl font-bold text-red-500">Same-Day Service</div>
+                        </div>
+                        <ul class="text-left text-sm text-slate/70 dark:text-white/60 space-y-2 mb-6">
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Walk-Ins Welcome</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Extended Hours</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Pain Relief</li>
+                        </ul>
+                        <a href="tel:+15056087517" class="block w-full bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold py-3.5 rounded-xl transition-all duration-300 hover:shadow-lg btn-primary">
+                            Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-28 bg-cream dark:bg-navy">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center bg-sage/10 text-sage font-semibold text-sm px-4 py-2 rounded-full mb-5">
+                    <i class="fas fa-star mr-2"></i>
+                    Patient Reviews
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-navy dark:text-white mb-4">
+                    What Our Patients
+                    <span class="text-sage block mt-1">Say About Us</span>
+                </h2>
+                <p class="text-slate dark:text-white/70">
+                    Don't just take our word for it. Here's what our patients have to say about their experience at Salud Dental Group.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-navy-light rounded-2xl p-7 shadow-sm card-lift reveal" data-delay="100">
+                    <div class="flex text-gold mb-4">
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                    </div>
+                    <p class="text-slate/80 dark:text-white/70 mb-6 text-sm leading-relaxed italic">
+                        "I've been afraid of the dentist my whole life, but Dr. Midthana and the team at Salud Dental Group changed that. They made me feel so comfortable and explained everything clearly. Best dental experience ever!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-11 h-11 bg-gradient-to-br from-sage to-sage-light rounded-full flex items-center justify-center text-white font-bold text-sm mr-3">
+                            MR
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy dark:text-white text-sm">Maria Rodriguez</h4>
+                            <p class="text-xs text-slate/50 dark:text-white/40">Albuquerque, NM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-navy-light rounded-2xl p-7 shadow-sm card-lift reveal" data-delay="200">
+                    <div class="flex text-gold mb-4">
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                    </div>
+                    <p class="text-slate/80 dark:text-white/70 mb-6 text-sm leading-relaxed italic">
+                        "The $99 new patient special was an amazing deal! The exam was thorough, X-rays were detailed, and my cleaning was gentle. The office is beautiful and modern. Highly recommend!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-11 h-11 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-sm mr-3">
+                            JT
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy dark:text-white text-sm">James Thompson</h4>
+                            <p class="text-xs text-slate/50 dark:text-white/40">Rio Rancho, NM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-navy-light rounded-2xl p-7 shadow-sm card-lift reveal" data-delay="300">
+                    <div class="flex text-gold mb-4">
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                        <i class="fas fa-star text-sm"></i>
+                    </div>
+                    <p class="text-slate/80 dark:text-white/70 mb-6 text-sm leading-relaxed italic">
+                        "Dr. Midthana did my dental implants and the results are incredible! They look and feel like my natural teeth. The whole process was smooth and painless. Worth every penny!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-11 h-11 bg-gradient-to-br from-amber-500 to-amber-600 rounded-full flex items-center justify-center text-white font-bold text-sm mr-3">
+                            SJ
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy dark:text-white text-sm">Sarah Johnson</h4>
+                            <p class="text-xs text-slate/50 dark:text-white/40">Albuquerque, NM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-center items-center gap-6 mt-12 reveal">
+                <div class="flex items-center bg-white dark:bg-navy-light px-5 py-3 rounded-xl shadow-sm">
+                    <i class="fab fa-google text-xl text-slate dark:text-white/70 mr-3"></i>
+                    <div>
+                        <div class="flex text-gold text-xs">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-xs text-slate/60 dark:text-white/40">5.0 on Google</p>
+                    </div>
+                </div>
+                <div class="flex items-center bg-white dark:bg-navy-light px-5 py-3 rounded-xl shadow-sm">
+                    <i class="fab fa-yelp text-xl text-red-500 mr-3"></i>
+                    <div>
+                        <div class="flex text-gold text-xs">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-xs text-slate/60 dark:text-white/40">5.0 on Yelp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-28 bg-white dark:bg-navy-light">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal-left">
+                    <div class="inline-flex items-center bg-sage/10 text-sage font-semibold text-sm px-4 py-2 rounded-full mb-5">
+                        <i class="fas fa-shield-halved mr-2"></i>
+                        Why Choose Us
+                    </div>
+                    
+                    <h2 class="text-3xl lg:text-4xl font-bold text-navy dark:text-white mb-5 leading-tight">
+                        Experience the
+                        <span class="text-sage">Salud Difference</span>
+                    </h2>
+                    
+                    <p class="text-slate dark:text-white/70 mb-8 leading-relaxed">
+                        At Salud Dental Group, we believe in providing more than just dental care. We provide an experience that makes you feel valued, comfortable, and confident in your smile.
+                    </p>
+                    
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 bg-sage/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-heart text-sage"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy dark:text-white mb-1">Personalized Care</h4>
+                                <p class="text-sm text-slate/70 dark:text-white/60">We take the time to understand your unique needs and create customized treatment plans just for you.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 bg-sage/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-sage"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy dark:text-white mb-1">Convenient Hours</h4>
+                                <p class="text-sm text-slate/70 dark:text-white/60">Open 5 days a week with Saturday hours. Walk-ins welcome! We're here when you need us.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 bg-sage/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-hand-holding-dollar text-sage"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy dark:text-white mb-1">Affordable Options</h4>
+                                <p class="text-sm text-slate/70 dark:text-white/60">We accept all insurance and offer flexible payment plans. Quality care shouldn't break the bank.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative reveal-right">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=300&fit=crop" alt="Dental care" class="rounded-2xl shadow-lg w-full h-44 object-cover">
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&h=400&fit=crop" alt="Modern equipment" class="rounded-2xl shadow-lg w-full h-56 object-cover">
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&h=400&fit=crop" alt="Happy patient" class="rounded-2xl shadow-lg w-full h-56 object-cover">
+                            <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=400&h=300&fit=crop" alt="Dental team" class="rounded-2xl shadow-lg w-full h-44 object-cover">
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -bottom-6 -left-6 bg-gold text-navy p-5 rounded-2xl shadow-xl">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">15+</div>
+                            <div class="text-xs font-medium">Years Serving<br>Albuquerque</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Appointment Section -->
+    <section id="book" class="py-28 bg-cream dark:bg-navy">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="bg-white dark:bg-navy-light rounded-3xl p-8 lg:p-12 shadow-lg reveal">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-sage/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-calendar-check text-2xl text-sage"></i>
+                        </div>
+                        <h2 class="text-2xl lg:text-3xl font-bold text-navy dark:text-white mb-3">
+                            Book Your Appointment
+                        </h2>
+                        <p class="text-slate/70 dark:text-white/60">
+                            Fill out the form below and we'll contact you within 24 hours to confirm your appointment.
+                        </p>
+                    </div>
+                    
+                    <form id="appointmentForm" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-navy dark:text-white mb-1.5">First Name *</label>
+                                <input type="text" required class="form-field w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-navy border border-gray-100 dark:border-white/10 focus:bg-white dark:focus:bg-navy-light outline-none text-sm text-navy dark:text-white" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-navy dark:text-white mb-1.5">Last Name *</label>
+                                <input type="text" required class="form-field w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-navy border border-gray-100 dark:border-white/10 focus:bg-white dark:focus:bg-navy-light outline-none text-sm text-navy dark:text-white" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-navy dark:text-white mb-1.5">Email Address *</label>
+                            <input type="email" required class="form-field w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-navy border border-gray-100 dark:border-white/10 focus:bg-white dark:focus:bg-navy-light outline-none text-sm text-navy dark:text-white" placeholder="john@example.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-navy dark:text-white mb-1.5">Phone Number *</label>
+                            <input type="tel" required class="form-field w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-navy border border-gray-100 dark:border-white/10 focus:bg-white dark:focus:bg-navy-light outline-none text-sm text-navy dark:text-white" placeholder="(505) 123-4567">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-navy dark:text-white mb-1.5">Service Interested In</label>
+                            <select class="form-field w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-navy border border-gray-100 dark:border-white/10 focus:bg-white dark:focus:bg-navy-light outline-none text-sm text-navy dark:text-white">
+                                <option value="">Select a service</option>
+                                <option value="new-patient">New Patient Checkup</option>
+                                <option value="cleaning">Teeth Cleaning</option>
+                                <option value="cosmetic">Cosmetic Dentistry</option>
+                                <option value="implants">Dental Implants</option>
+                                <option value="orthodontics">Orthodontics (Invisalign)</option>
+                                <option value="emergency">Emergency Dental Care</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-navy dark:text-white mb-1.5">Additional Notes</label>
+                            <textarea rows="3" class="form-field w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-navy border border-gray-100 dark:border-white/10 focus:bg-white dark:focus:bg-navy-light outline-none text-sm text-navy dark:text-white" placeholder="Tell us about any concerns..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-sage to-sage-light hover:from-sage-light hover:to-sage text-white font-semibold py-4 rounded-xl transition-all duration-300 hover:shadow-lg btn-primary">
+                            <i class="fas fa-calendar-check mr-2"></i>
+                            Request Appointment
+                        </button>
+                        
+                        <p class="text-center text-sm text-slate/50 dark:text-white/40">
+                            Or call us directly at <a href="tel:+15056087517" class="text-sage font-semibold">(505) 608-7517</a>
+                        </p>
+                    </form>
+                </div>
+                
+                <div class="reveal-right">
+                    <div class="inline-flex items-center bg-sage/10 text-sage font-semibold text-sm px-4 py-2 rounded-full mb-5">
+                        <i class="fas fa-circle-info mr-2"></i>
+                        Appointment Info
+                    </div>
+                    
+                    <h2 class="text-3xl lg:text-4xl font-bold text-navy dark:text-white mb-5 leading-tight">
+                        Ready to Transform
+                        <span class="text-sage">Your Smile?</span>
+                    </h2>
+                    
+                    <p class="text-slate dark:text-white/70 mb-8">
+                        Scheduling an appointment is easy! Fill out the form or give us a call. We'll get you booked in for your consultation within 24 hours.
+                    </p>
+                    
+                    <div class="space-y-5 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 bg-sage/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-sage"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy dark:text-white mb-1">Office Hours</h4>
+                                <div class="text-sm text-slate/70 dark:text-white/60 space-y-0.5">
+                                    <p><span class="font-medium">Mon-Thu:</span> 8:00 AM - 5:00 PM</p>
+                                    <p><span class="font-medium">Friday:</span> 8:00 AM - 5:00 PM</p>
+                                    <p><span class="font-medium">Saturday:</span> 8:00 AM - 2:00 PM</p>
+                                    <p><span class="font-medium">Sunday:</span> Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 bg-sage/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-location-dot text-sage"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy dark:text-white mb-1">Location</h4>
+                                <p class="text-sm text-slate/70 dark:text-white/60">
+                                    3803 Atrisco Dr NW Ste D<br>
+                                    Albuquerque, NM 87120
+                                </p>
+                                <a href="https://maps.google.com/?q=3803+Atrisco+Dr+NW+Ste+D+Albuquerque+NM+87120" target="_blank" class="text-sage font-medium text-sm hover:underline">
+                                    Get Directions →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-sage/5 dark:bg-sage/10 rounded-2xl p-5 border border-sage/10">
+                        <h4 class="font-semibold text-navy dark:text-white mb-3 text-sm">
+                            <i class="fas fa-credit-card text-sage mr-2"></i>
+                            We Accept
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white dark:bg-navy px-3 py-1.5 rounded-lg text-xs font-medium text-slate dark:text-white shadow-sm">All Insurance</span>
+                            <span class="bg-white dark:bg-navy px-3 py-1.5 rounded-lg text-xs font-medium text-slate dark:text-white shadow-sm">Medicaid</span>
+                            <span class="bg-white dark:bg-navy px-3 py-1.5 rounded-lg text-xs font-medium text-slate dark:text-white shadow-sm">Cash</span>
+                            <span class="bg-white dark:bg-navy px-3 py-1.5 rounded-lg text-xs font-medium text-slate dark:text-white shadow-sm">CareCredit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-28 bg-white dark:bg-navy-light">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center bg-sage/10 text-sage font-semibold text-sm px-4 py-2 rounded-full mb-5">
+                    <i class="fas fa-location-dot mr-2"></i>
+                    Visit Us
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-navy dark:text-white mb-4">
+                    Find Our
+                    <span class="text-sage">Dental Office</span>
+                </h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 rounded-2xl overflow-hidden shadow-lg reveal">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3267.1234567890123!2d-106.7063928!3d35.1255857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x88ed40924f780e23!2sSalud%20Dental%20Group!5e0!3m2!1sen!2sus!4v1234567890123"
+                        width="100%" 
+                        height="380" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        class="w-full">
+                    </iframe>
+                </div>
+                
+                <div class="space-y-5 reveal" data-delay="100">
+                    <div class="bg-gradient-to-br from-sage to-sage-light rounded-2xl p-6 text-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm">Call Us</h4>
+                                <a href="tel:+15056087517" class="text-xl font-bold hover:text-gold-light transition-colors">(505) 608-7517</a>
+                            </div>
+                        </div>
+                        <p class="text-white/70 text-xs">Available Mon-Sat during office hours</p>
+                    </div>
+                    
+                    <div class="bg-cream dark:bg-navy rounded-2xl p-5">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-sage/10 rounded-xl flex items-center justify-center mr-3">
+                                <i class="fas fa-location-dot text-sage text-sm"></i>
+                            </div>
+                            <h4 class="font-semibold text-navy dark:text-white text-sm">Address</h4>
+                        </div>
+                        <p class="text-sm text-slate/70 dark:text-white/60 mb-2">
+                            3803 Atrisco Dr NW Ste D<br>
+                            Albuquerque, NM 87120
+                        </p>
+                        <a href="https://maps.google.com/?q=3803+Atrisco+Dr+NW+Ste+D+Albuquerque+NM+87120" target="_blank" class="text-sage font-medium text-sm hover:underline">
+                            Get Directions →
+                        </a>
+                    </div>
+                    
+                    <div class="bg-cream dark:bg-navy rounded-2xl p-5">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-sage/10 rounded-xl flex items-center justify-center mr-3">
+                                <i class="fas fa-share-nodes text-sage text-sm"></i>
+                            </div>
+                            <h4 class="font-semibold text-navy dark:text-white text-sm">Follow Us</h4>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="https://www.facebook.com/Salud-Dental-Group-101841062268243/" target="_blank" class="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center hover:bg-blue-700 transition-colors text-sm">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.yelp.com/biz/salud-dental-group-albuquerque-2" target="_blank" class="w-10 h-10 bg-red-500 text-white rounded-lg flex items-center justify-center hover:bg-red-600 transition-colors text-sm">
+                                <i class="fab fa-yelp"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-lg flex items-center justify-center hover:opacity-90 transition-opacity text-sm">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 bg-gradient-to-br from-sage to-sage-light rounded-xl flex items-center justify-center">
+                            <i class="fas fa-tooth text-white"></i>
+                        </div>
+                        <div>
+                            <span class="text-lg font-bold">Salud Dental</span>
+                            <span class="block text-[10px] text-white/50 uppercase tracking-widest -mt-0.5">Dental Group</span>
+                        </div>
+                    </div>
+                    <p class="text-white/60 text-sm mb-5 leading-relaxed">
+                        Your trusted Albuquerque dentist providing quality dental care for the whole family. Walk-ins welcome!
+                    </p>
+                    <div class="flex gap-2">
+                        <a href="https://www.facebook.com/Salud-Dental-Group-101841062268243/" target="_blank" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-sage transition-colors">
+                            <i class="fab fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://www.yelp.com/biz/salud-dental-group-albuquerque-2" target="_blank" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-sage transition-colors">
+                            <i class="fab fa-yelp text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="text-white/60 hover:text-sage-light transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-white/60 hover:text-sage-light transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-white/60 hover:text-sage-light transition-colors">Services</a></li>
+                        <li><a href="#specials" class="text-white/60 hover:text-sage-light transition-colors">Specials</a></li>
+                        <li><a href="#testimonials" class="text-white/60 hover:text-sage-light transition-colors">Reviews</a></li>
+                        <li><a href="#contact" class="text-white/60 hover:text-sage-light transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider">Services</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="text-white/60 hover:text-sage-light transition-colors">Routine Dental Care</a></li>
+                        <li><a href="#services" class="text-white/60 hover:text-sage-light transition-colors">Cosmetic Dentistry</a></li>
+                        <li><a href="#services" class="text-white/60 hover:text-sage-light transition-colors">Dental Implants</a></li>
+                        <li><a href="#services" class="text-white/60 hover:text-sage-light transition-colors">Orthodontics</a></li>
+                        <li><a href="#services" class="text-white/60 hover:text-sage-light transition-colors">Emergency Care</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider">Contact Info</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-location-dot text-sage mt-0.5"></i>
+                            <span class="text-white/60">3803 Atrisco Dr NW Ste D<br>Albuquerque, NM 87120</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-sage"></i>
+                            <a href="tel:+15056087517" class="text-white/60 hover:text-sage-light transition-colors">(505) 608-7517</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-clock text-sage"></i>
+                            <span class="text-white/60">Mon-Fri: 8AM-5PM<br>Sat: 8AM-2PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-6">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-white/40 text-xs">
+                        © 2026 Salud Dental Group. All Rights Reserved.
+                    </p>
+                    <div class="flex gap-5">
+                        <a href="#" class="text-white/40 hover:text-sage-light text-xs transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-white/40 hover:text-sage-light text-xs transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 right-6 w-11 h-11 bg-sage text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 z-50 hover:bg-sage-light">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Floating Call Button (Mobile) -->
+    <a href="tel:+15056087517" class="lg:hidden fixed bottom-6 left-6 w-14 h-14 bg-emerald-500 text-white rounded-full shadow-lg flex items-center justify-center z-50 hover:bg-emerald-600 transition-colors">
+        <i class="fas fa-phone"></i>
+    </a>
+
+    <script>
+        // Page Loader - Faster loading
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('pageLoader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('pageLoader').style.display = 'none';
+                    document.body.classList.add('page-ready');
+                }, 300);
+            }, 500);
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+        
+        // Load saved theme
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mobileMenu').classList.add('translate-x-full');
+                    document.getElementById('mobileOverlay').classList.add('hidden', 'opacity-0');
+                }
+            });
+        });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        function openMenu() {
+            mobileMenu.classList.remove('translate-x-full');
+            mobileOverlay.classList.remove('hidden');
+            setTimeout(() => mobileOverlay.classList.remove('opacity-0'), 10);
+        }
+        function closeMenu() {
+            mobileMenu.classList.add('translate-x-full');
+            mobileOverlay.classList.add('opacity-0');
+            setTimeout(() => mobileOverlay.classList.add('hidden'), 300);
+        }
+
+        mobileMenuBtn.addEventListener('click', openMenu);
+        closeMobileMenu.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('nav-glass', 'shadow-lg');
+            } else {
+                navbar.classList.remove('nav-glass', 'shadow-lg');
+            }
+        });
+
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const isDecimal = target % 1 !== 0;
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+                    
+                    const update = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.textContent = isDecimal ? current.toFixed(1) : Math.floor(current);
+                            requestAnimationFrame(update);
+                        } else {
+                            counter.textContent = isDecimal ? target.toFixed(1) : target;
+                        }
+                    };
+                    update();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => counterObserver.observe(c));
+
+        // Form submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.innerHTML = `
+                <div class="text-center py-10">
+                    <div class="w-16 h-16 mx-auto mb-5 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center">
+                        <i class="fas fa-check text-3xl text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy dark:text-white mb-2">Appointment Request Sent!</h3>
+                    <p class="text-slate/70 dark:text-white/60 mb-5">We'll contact you within 24 hours to confirm.</p>
+                    <button type="button" onclick="location.reload()" class="bg-sage hover:bg-sage-light text-white font-semibold px-6 py-2.5 rounded-xl transition-colors">
+                        Submit Another
+                    </button>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
